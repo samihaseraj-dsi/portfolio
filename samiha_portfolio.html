@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sheikh Samiha Binte Seraj — QA Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --rust: #b84c2a;
+    --sage: #4a6741;
+    --muted: #8a8278;
+    --card-bg: #faf7f2;
+    --border: #ddd5c8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold) !important; color: var(--ink) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 6rem 3rem 4rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 2rem; height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #3a3530;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .badge {
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.8rem;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-radius: 2px;
+    background: var(--card-bg);
+  }
+
+  .badge.accent {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.75rem 1.8rem;
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold); color: var(--ink); transform: translateY(-1px); }
+
+  .btn-secondary {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--ink); }
+
+  .hero-right {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 6rem 3rem;
+  }
+
+  /* decorative geometric */
+  .geo-circle {
+    position: absolute;
+    width: 420px; height: 420px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 40s linear infinite;
+  }
+
+  .geo-circle::before {
+    content: '';
+    position: absolute;
+    width: 320px; height: 320px;
+    border: 1px dashed var(--gold-light);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    position: relative; z-index: 2;
+    width: 340px;
+  }
+
+  .stat-cell {
+    background: var(--card-bg);
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-num span { color: var(--gold); }
+
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 5rem 5rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 1.5rem; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--ink);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  #about .section-label { color: var(--gold); }
+  #about .section-label::before { background: var(--gold); }
+
+  #about .section-title { color: var(--cream); }
+
+  .about-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: #c8c0b4;
+  }
+
+  .about-text p + p { margin-top: 1.2rem; }
+
+  .about-text strong { color: var(--gold-light); font-weight: 400; }
+
+  .cert-box {
+    border: 1px solid #2a2820;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: rgba(201,168,76,0.05);
+  }
+
+  .cert-icon {
+    font-size: 1.8rem; line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .cert-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+  }
+
+  .cert-sub {
+    font-size: 11px;
+    color: #6a6258;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--cream); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.5rem; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 2rem;
+    padding-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.5s forwards;
+  }
+
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+  .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.4rem; top: 0.4rem;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+
+  .timeline-dot.current {
+    background: var(--rust);
+    box-shadow: 0 0 0 1px var(--rust), 0 0 8px rgba(184,76,42,0.4);
+  }
+
+  .exp-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+  }
+
+  .exp-period {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 0.15rem;
+  }
+
+  .exp-company {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+
+  .exp-bullets li {
+    padding-left: 1rem;
+    position: relative;
+    color: #4a4540;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--gold);
+  }
+
+  .exp-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .exp-tag {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.2rem 0.6rem;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-radius: 2px;
+  }
+
+  /* ── SKILLS ── */
+  #skills {
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  .skill-group {
+    background: var(--card-bg);
+    padding: 2rem;
+  }
+
+  .skill-group-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-list {
+    display: flex; flex-direction: column; gap: 0.7rem;
+  }
+
+  .skill-item {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .skill-bar-wrap {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .skill-bar {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold), var(--gold-light));
+    border-radius: 1px;
+    width: 0;
+    transition: width 1s ease;
+  }
+
+  .skill-name {
+    font-size: 11px;
+    color: var(--ink);
+    min-width: 120px;
+  }
+
+  .skill-pct {
+    font-size: 10px;
+    color: var(--muted);
+    min-width: 28px;
+    text-align: right;
+  }
+
+  /* ── EDUCATION ── */
+  #education {
+    background: var(--cream);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .edu-card {
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    background: var(--card-bg);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .edu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .edu-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-school {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-year {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 6rem 5rem;
+  }
+
+  #contact .section-label { justify-content: center; color: var(--gold); }
+  #contact .section-label::before { background: var(--gold); }
+
+  #contact .section-title {
+    color: var(--cream);
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .contact-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: #8a8278;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-actions {
+    display: flex; justify-content: center;
+    gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn-outline {
+    border: 1px solid #3a3530;
+    color: var(--cream);
+    padding: 0.75rem 1.8rem;
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .footer-line {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1e1c18;
+    font-size: 10px;
+    color: #3a3530;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── OPEN TO WORK BANNER ── */
+  .open-banner {
+    background: linear-gradient(135deg, var(--sage), #3a5435);
+    color: white;
+    text-align: center;
+    padding: 0.7rem;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .open-banner span { color: #a8d4a0; margin: 0 0.5rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 6rem 2rem 4rem; }
+    #about { grid-template-columns: 1fr; }
+    section { padding: 4rem 2rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Open to Work Banner -->
+<div class="open-banner">
+  ✦ <span>Open to Remote & International Opportunities</span> ✦ Available Globally ✦
+</div>
+
+<!-- Nav -->
+<nav>
+  <a href="#" class="nav-logo">S<span>.</span>Samiha</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Available for global roles</div>
+    <h1 class="hero-name">Sheikh <em>Samiha</em><br>Binte Seraj</h1>
+    <div class="hero-title">Senior SQA Engineer · ISTQB® Certified</div>
+    <p class="hero-desc">
+      8+ years ensuring software quality at scale — from fintech platforms serving 85 million users to agile cross-border teams. I turn complexity into clarity.
+    </p>
+    <div class="hero-badges">
+      <div class="badge accent">ISTQB® Certified</div>
+      <div class="badge">Fintech</div>
+      <div class="badge">Agile / Scrum</div>
+      <div class="badge">API Testing</div>
+      <div class="badge">Web & Mobile</div>
+      <div class="badge">Remote-Ready</div>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn-secondary">View Work ↓</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="geo-circle"></div>
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <div class="stat-num">8<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">85<span>M+</span></div>
+        <div class="stat-label">End Users Impacted</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">190<span>+</span></div>
+        <div class="stat-label">Financial Institutions</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">1<span>✦</span></div>
+        <div class="stat-label">ISTQB® Certification</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div>
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Quality is not<br><em style="font-style:italic">an act,</em><br>it's a habit.</h2>
+    <div class="cert-box">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-title">ISTQB® Certified Tester</div>
+        <div class="cert-sub">International Software Testing Qualifications Board</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="about-text">
+      <p>I'm a <strong>Senior Software Quality Assurance Engineer</strong> with over 8 years of experience delivering robust, high-quality software solutions. Currently, I'm part of an engineering team at Dynamic Solution Innovators supporting a <strong>US-based digital banking platform</strong> that serves 190+ financial institutions and 85+ million end users.</p>
+      <p>My expertise spans <strong>functional, regression, UI, API, smoke, sanity, and exploratory testing</strong> across web and mobile environments. I've worked in Agile/Scrum teams alongside cross-border developers, aligning QA processes with fast-paced international delivery cycles.</p>
+      <p>Beyond testing, I'm passionate about <strong>knowledge transfer</strong> — mentoring junior QA engineers and conducting internal sessions that elevate team capability. I believe quality is everyone's responsibility, and I strive to build that culture wherever I work.</p>
+      <p>I hold a <strong>Master's degree in Computer Science</strong> from United International University and a Bachelor's from Ahsanullah University of Science and Technology.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot current"></div>
+      <div class="exp-header">
+        <div class="exp-role">Senior Software QA Engineer</div>
+        <div class="exp-period">Jan 2022 — Present · 4 yrs</div>
+      </div>
+      <div class="exp-company">Dynamic Solution Innovators Ltd. (DSi) · On-site</div>
+      <ul class="exp-bullets">
+        <li>Collaborating with cross-border engineering teams delivering scalable solutions for a leading US-based digital banking provider</li>
+        <li>Supporting digital operations of 190+ financial institutions impacting 85+ million end users</li>
+        <li>Leading functional, regression, UI, API, smoke, and exploratory testing across web and mobile platforms</li>
+        <li>Driving Agile QA processes and aligning with international delivery timelines</li>
+        <li>Mentoring junior QA engineers and conducting internal QA knowledge-sharing sessions</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">API Testing</span>
+        <span class="exp-tag">Regression</span>
+        <span class="exp-tag">Agile</span>
+        <span class="exp-tag">Fintech</span>
+        <span class="exp-tag">Mobile Testing</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-header">
+        <div class="exp-role">Associate SQA Engineer</div>
+        <div class="exp-period">Jul 2020 — Dec 2021 · 1.5 yrs</div>
+      </div>
+      <div class="exp-company">Dynamic Solution Innovators Ltd. (DSi)</div>
+      <ul class="exp-bullets">
+        <li>Supported end-to-end QA for web and mobile applications in Agile environment</li>
+        <li>Contributed to test planning, test case creation, and defect lifecycle management</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">Manual Testing</span>
+        <span class="exp-tag">Test Planning</span>
+        <span class="exp-tag">JIRA</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-header">
+        <div class="exp-role">SQA Engineer · Business Analyst</div>
+        <div class="exp-period">Mar 2019 — Jul 2020 · 1.5 yrs</div>
+      </div>
+      <div class="exp-company">Dynamic Solution Innovators Ltd. (DSi)</div>
+      <ul class="exp-bullets">
+        <li>Bridged QA and business analysis roles, translating business requirements into detailed test scenarios</li>
+        <li>Conducted requirements analysis and collaborated with developers to resolve defects efficiently</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">Requirements Analysis</span>
+        <span class="exp-tag">BA</span>
+        <span class="exp-tag">Test Strategy</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-header">
+        <div class="exp-role">Software QA Engineer</div>
+        <div class="exp-period">Jan 2016 — Mar 2018 · 2.3 yrs</div>
+      </div>
+      <div class="exp-company">Ohon Technologies</div>
+      <ul class="exp-bullets">
+        <li>Performed requirement analysis, created test cases using Microsoft Excel and Zephyr</li>
+        <li>Executed regression, exploratory, smoke, sanity, and UI testing; reported and prioritized defects</li>
+        <li>Conducted browser compatibility testing and worked on basic automation using Selenium</li>
+        <li>Trained junior QA engineers and collaborated with offshore development teams</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">Zephyr</span>
+        <span class="exp-tag">Selenium</span>
+        <span class="exp-tag">Browser Compat</span>
+        <span class="exp-tag">Offshore Collab</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-header">
+        <div class="exp-role">QA Intern</div>
+        <div class="exp-period">Oct 2015 — Jan 2016 · 4 mos</div>
+      </div>
+      <div class="exp-company">Accenture</div>
+      <ul class="exp-bullets">
+        <li>Prepared test cases, reported defects, and coordinated with developers</li>
+        <li>Drafted daily QA reports and supported the software testing lifecycle</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <h2 class="section-title">Skills & Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Testing Types</div>
+      <div class="skill-list">
+        <div class="skill-item">
+          <span class="skill-name">Regression Testing</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="95"></div></div>
+          <span class="skill-pct">95%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">API Testing</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="88"></div></div>
+          <span class="skill-pct">88%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">UI Testing</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="92"></div></div>
+          <span class="skill-pct">92%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Exploratory</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Mobile Testing</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div>
+          <span class="skill-pct">85%</span>
+        </div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Methodologies</div>
+      <div class="skill-list">
+        <div class="skill-item">
+          <span class="skill-name">Agile / Scrum</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="93"></div></div>
+          <span class="skill-pct">93%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">STLC / SDLC</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="95"></div></div>
+          <span class="skill-pct">95%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Requirements Analysis</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="88"></div></div>
+          <span class="skill-pct">88%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Defect Management</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="95"></div></div>
+          <span class="skill-pct">95%</span>
+        </div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools & Platforms</div>
+      <div class="skill-list">
+        <div class="skill-item">
+          <span class="skill-name">JIRA</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="92"></div></div>
+          <span class="skill-pct">92%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Zephyr</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="88"></div></div>
+          <span class="skill-pct">88%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Selenium</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="65"></div></div>
+          <span class="skill-pct">65%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Postman</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div>
+          <span class="skill-pct">80%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <div class="section-label">Academic</div>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">Master of Science<br>Computer Science & Engineering</div>
+      <div class="edu-school">United International University</div>
+      <div class="edu-year">2016 – 2019</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Bachelor of Science<br>Computer Science & Engineering</div>
+      <div class="edu-school">Ahsanullah University of Science & Technology</div>
+      <div class="edu-year">2010 – 2014</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">HSC · Science</div>
+      <div class="edu-school">Viqarunnisa Noon College</div>
+      <div class="edu-year">2007 – 2009 · GPA 5.00</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">SSC · Science</div>
+      <div class="edu-school">Viqarunnisa Noon School</div>
+      <div class="edu-year">2003 – 2007 · GPA 5.00</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Let's Work Together</h2>
+  <p class="contact-sub">Open to remote, hybrid, or relocation opportunities worldwide.</p>
+  <div class="contact-actions">
+    <a href="https://www.linkedin.com/in/sheikh-samiha-binte-seraj-40579197/" target="_blank" class="btn-primary">LinkedIn Profile</a>
+    <a href="mailto:samiha@email.com" class="btn-outline">Send Email</a>
+  </div>
+  <div class="footer-line">
+    © 2026 Sheikh Samiha Binte Seraj · Senior SQA Engineer · ISTQB® Certified
+  </div>
+</section>
+
+<script>
+  // Animate skill bars on scroll
+  const bars = document.querySelectorAll('.skill-bar');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.getAttribute('data-w');
+        e.target.style.width = w + '%';
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => observer.observe(b));
+</script>
+
+</body>
+</html>
